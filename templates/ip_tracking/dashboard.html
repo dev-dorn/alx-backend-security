@@ -1,0 +1,22 @@
+<!-- templates/dashboard.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>Welcome, {{ user.username }}</h2>
+    <p>Your IP: {{ ip_address }}</p>
+    
+    <h3>Recent Activity from your IP:</h3>
+    <ul>
+        {% for log in recent_logs %}
+            <li>{{ log.timestamp }} - {{ log.path }} - {{ log.status_code }}</li>
+        {% empty %}
+            <li>No recent activity</li>
+        {% endfor %}
+    </ul>
+    
+    <a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>
